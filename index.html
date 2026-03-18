@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Tarefas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Sistema de Tarefas</h1>
+
+        <div class="input-group">
+            <input id="tarefa" placeholder="Nova tarefa..." onkeypress="verificarTecla(event)">
+            <button id="btn-principal" onclick="acaoPrincipal()">Adicionar</button>
+        </div>
+
+        <ul id="lista"></ul>
+    </div>
+
+    <script>
+        let tarefas = [];
+        let indexEditando = null; // Guarda qual tarefa estamos editando
+
+        function acaoPrincipal() {
+            const input = document.getElementById("tarefa");
+            const btn = document.getElementById("btn-principal");
+            const texto = input.value.trim();
+
+            if (texto === "") return;
+
+            if (indexEditando !== null) {
+                // MODO EDIÇÃO: Atualiza a tarefa existente
+                tarefas[indexEditando] = texto;
+                indexEditando = null;
+                btn.innerText = "Adicionar";
+                btn.style.background = "#00a8ff";
+            } else {
+                // MODO CRIAÇÃO: Adiciona uma nova
+                tarefas.push(texto);
+            }
+
+            input.value = "";
+            input.focus();
+            mostrar();
+        }
+
+        function verificarTecla(event) {
+            if (event.key === "Enter") {
+                acaoPrincipal();
+            }
+        }
+
+        // Função que joga o texto de volta para o input
+        function editar(index) {
+            const input = document.getElementById("tarefa");
+            const btn = document.getElementById("btn-principal");
+
+            input.value = tarefas[index]; // Coloca o texto no campo
+            input.focus();
+            
+            indexEditando = index; // Avisa o sistema qual tarefa está sendo mexida
+            
+            btn.innerText = "Salvar"; // Muda o visual do botão
+            btn.style.background = "#2ecc71"; // Muda para verde (sucesso)
+        }
+
+        function deletar(index) {
+            tarefas.splice(index, 1);
+            // Se deletar enquanto edita, cancela a edição
+            if(indexEditando === index) {
+                cancelarEdicao();
+            }
+            mostrar();
+        }
+
+        function cancelarEdicao() {
+            const input = document.getElementById("tarefa");
+            const btn = document.getElementById("btn-principal");
+            indexEditando = null;
+            input.value = "";
+            btn.innerText = "Adicionar";
+            btn.style.background = "#00a8ff";
+        }
+
+        function mostrar() {
+            const ul = document.getElementById("lista");
+            ul.innerHTML = "";
+
+            tarefas.forEach((t, index) => {
+                const li = document.createElement("li");
+                
+                const span = document.createElement("span");
+                span.innerText = t;
+
+                const divAcoes = document.createElement("div");
+                divAcoes.style.display = "flex";
+                divAcoes.style.gap = "5px";
+
+                const btnEditar = document.createElement("button");
+                btnEditar.innerText = "Editar";
+                btnEditar.className = "edit-btn"; // Você pode estilizar no CSS
+                btnEditar.style.background = "#f1c40f";
+                btnEditar.onclick = () => editar(index);
+
+                const btnDelete = document.createElement("button");
+                btnDelete.innerText = "Excluir";
+                btnDelete.className = "delete";
+                btnDelete.onclick = () => deletar(index);
+
+                divAcoes.appendChild(btnEditar);
+                divAcoes.appendChild(btnDelete);
+                
+                li.appendChild(span);
+                li.appendChild(divAcoes);
+                ul.appendChild(li);
+            });
+        }
+    </script>
+
+</body>
+</html>

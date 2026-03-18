@@ -1,0 +1,24 @@
+{
+  "name": "sistema-tarefas",
+  "version": "1.0.0",
+  "description": "Sistema de tarefas com Electron",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/andrefudun32-lang/sistema-tarefas.git"
+  },
+  "keywords": [],
+  "author": "Andre Luiz",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/andrefudun32-lang/sistema-tarefas/issues"
+  },
+  "homepage": "https://github.com/andrefudun32-lang/sistema-tarefas#readme",
+  "devDependencies": {
+    "electron": "^41.0.3"
+  }
+}
